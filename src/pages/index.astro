@@ -89,7 +89,7 @@ function resolveUrl(url: string) {
   <section id="apply" class="scroll-mt-20 bg-surface-container-lowest py-14 border-y border-outline-variant/20">
     <div class="max-w-3xl mx-auto px-6 text-center space-y-5">
       <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-secondary">
-        Sign up for your lamp to be repaired
+        Sign up for a lamp repair session
       </h2>
       <p class="text-lg text-on-surface-variant">
         We are accepting a limited number of lamps for this event
@@ -102,7 +102,7 @@ function resolveUrl(url: string) {
             rel={featured.data.applyUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
             class="inline-block bg-primary text-on-primary px-8 py-4 font-bold text-lg hover:bg-primary-container transition-colors duration-200 active:scale-95 rounded-xl"
           >
-            Sign up to have your lamp repaired
+            Schedule a repair timeslot
           </a>
         ) : (
           <button
@@ -111,7 +111,7 @@ function resolveUrl(url: string) {
             title="Sign-up form link coming soon"
             class="inline-block bg-primary/70 text-on-primary px-8 py-4 font-bold text-lg rounded-xl cursor-not-allowed"
           >
-            Sign up to have your lamp repaired
+            Schedule a repair timeslot
           </button>
         )}
       </div>

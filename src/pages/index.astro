@@ -168,13 +168,20 @@ function resolveUrl(url: string) {
           {featured.data.assets.map((asset) => (
             <div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/30 space-y-4">
               {asset.image && (
-                <div class="aspect-square bg-surface-dim overflow-hidden flex items-center justify-center rounded-sm">
+                <a
+                  href={resolveUrl(asset.url)}
+                  download={asset.download ? '' : undefined}
+                  target={asset.download ? undefined : '_blank'}
+                  rel={asset.download ? undefined : 'noopener noreferrer'}
+                  title={asset.download ? `Download ${asset.title}` : `Open ${asset.title}`}
+                  class="group block aspect-[4/5] bg-surface-dim overflow-hidden flex items-center justify-center rounded-sm cursor-pointer"
+                >
                   <img
                     src={resolveUrl(asset.image)}
                     alt={asset.title}
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                   />
-                </div>
+                </a>
               )}
               <div class="flex justify-between items-center gap-2">
                 <p class="text-sm font-bold text-on-surface">{asset.title}</p>

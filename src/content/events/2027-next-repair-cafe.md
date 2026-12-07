@@ -12,5 +12,15 @@ embedFormSlug: "lamp-repair-app"
 applyUrl: "/apply"
 volunteerUrl: "https://forms.gle/TqHY6SVxABCbC9UDA"
 subscribeUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfvIZV0TCbNxahQkY5hoBEj6zOKqoN0odjUNIwgmPsST8akDA/viewform"
-assets: []
+assets:
+  - title: "Mini Cafe Flyer (JPG)"
+    image: "/project-images/repair-cafe/beacon-repair-cafe-mini-lamps.jpg"
+    url: "/project-images/repair-cafe/beacon-repair-cafe-mini-lamps.jpg"
+    actionLabel: "Download"
+    download: true
+  - title: "Mini Cafe Flyer (PDF)"
+    image: "/project-images/repair-cafe/beacon-repair-cafe-mini-lamps.jpg"
+    url: "/project-images/repair-cafe/beacon-repair-cafe-mini-lamps.pdf"
+    actionLabel: "Download"
+    download: true
 ---

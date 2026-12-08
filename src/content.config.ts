@@ -9,6 +9,7 @@ const events = defineCollection({
     sortDate: z.string(), // YYYY-MM-DD for chronological sorting
     hours: z.string(),
     location: z.string(),
+    notice: z.string().optional(),
     subtext: z.string().optional(),
     status: z.enum(['upcoming', 'past']),
     headline: z.string().default('FREE REPAIRS BY YOUR NEIGHBORS'),

@@ -12,6 +12,7 @@ interface Props {
   slug: string;
   height?: number;
   title?: string;
+  loadingText?: string;
   baseUrl?: string;
 }
 
@@ -20,6 +21,7 @@ const {
   slug,
   height = 680,
   title = `StudioCoLab ${app}`,
+  loadingText = 'Loading form...',
   baseUrl = 'https://www.studiocolab.net',
 } = Astro.props;
 
@@ -28,34 +30,93 @@ const src = `${cleanBase}/embed/${app}/${slug}`;
 const iframeId = `studiocolab-embed-${app}-${slug}`.replace(/[^a-zA-Z0-9-_]/g, '-');
 ---
 
-<div class="w-full rounded-xl overflow-hidden border border-outline-variant/40 bg-surface-container-lowest shadow-xs">
+<div
+  class="relative w-full min-h-[360px] rounded-xl overflow-hidden border border-outline-variant/40 bg-surface-container-lowest shadow-xs"
+  data-studiocolab-wrapper={iframeId}
+>
+  <!-- Animated Loading Overlay -->
+  <div
+    data-studiocolab-loader={iframeId}
+    role="status"
+    aria-live="polite"
+    class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-surface-container-lowest p-8 text-center transition-opacity duration-300"
+  >
+    <svg
+      class="h-12 w-12 animate-spin text-primary"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <circle
+        class="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        stroke-width="3"
+      />
+      <path
+        class="opacity-90"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V1a11 11 0 00-11 11h3z"
+      />
+    </svg>
+    <div class="space-y-1">
+      <p class="text-base font-semibold text-on-surface">{loadingText}</p>
+      <p class="text-xs text-on-surface-variant">This may take a moment…</p>
+    </div>
+  </div>
+
   <iframe
     id={iframeId}
     src={src}
     title={title}
     width="100%"
     height={height}
-    loading="lazy"
     data-studiocolab-slug={slug}
     data-studiocolab-origin={new URL(cleanBase).origin}
-    class="w-full border-0 block transition-[height] duration-150"
+    class="w-full border-0 block opacity-0 transition-[height,opacity] duration-300"
   ></iframe>
 </div>
 
 <script>
+  function markEmbedLoaded(iframe: HTMLIFrameElement) {
+    if (iframe.dataset.loaded === 'true') return;
+    iframe.dataset.loaded = 'true';
+    iframe.classList.remove('opacity-0');
+    iframe.classList.add('opacity-100');
+
+    const loader = document.querySelector<HTMLElement>(
+      `[data-studiocolab-loader="${iframe.id}"]`
+    );
+    if (loader) {
+      loader.classList.add('opacity-0', 'pointer-events-none');
+      window.setTimeout(() => {
+        loader.classList.add('hidden');
+      }, 300);
+    }
+  }
+
+  const iframes = document.querySelectorAll<HTMLIFrameElement>('iframe[data-studiocolab-slug]');
+  for (const iframe of iframes) {
+    iframe.addEventListener('load', () => markEmbedLoaded(iframe), { once: true });
+  }
+
   window.addEventListener('message', (event) => {
     const data = event.data;
     if (!data || data.type !== 'studiocolab-embed-resize' || typeof data.height !== 'number') {
       return;
     }
 
-    const iframes = document.querySelectorAll<HTMLIFrameElement>('iframe[data-studiocolab-slug]');
-    for (const iframe of iframes) {
+    const activeIframes = document.querySelectorAll<HTMLIFrameElement>('iframe[data-studiocolab-slug]');
+    for (const iframe of activeIframes) {
       const expectedOrigin = iframe.getAttribute('data-studiocolab-origin');
       const slug = iframe.getAttribute('data-studiocolab-slug');
       if (expectedOrigin && event.origin !== expectedOrigin) continue;
       if (data.slug && slug !== data.slug) continue;
       iframe.style.height = `${Math.max(240, Math.ceil(data.height))}px`;
+      markEmbedLoaded(iframe);
     }
   });
 </script>
